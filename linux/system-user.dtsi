@@ -1,0 +1,86 @@
+#include "system-conf.dtsi"
+/ {
+	chosen {
+		bootargs = "console=ttyPS0,115200 root=/dev/mmcblk0p2 rw rootwait clk_ignore_unused uio_pdrv_genirq.of_id=generic-uio";
+		stdout-path = "serial0:115200n8";
+	};
+
+	reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+		video@60000000 {
+			reg = <0x0 0x60000000 0x0 0x02000000>;
+			no-map;
+		};
+		bars@70000000 {
+			reg = <0x0 0x70000000 0x0 0x01000000>;
+			no-map;
+		};
+		osd@71000000 {
+			reg = <0x0 0x71000000 0x0 0x01000000>;
+			no-map;
+		};
+	};
+
+	framebuffer@71000000 {
+		compatible = "simple-framebuffer";
+		reg = <0x0 0x71000000 0x0 0x007e9000>;
+		width = <1920>;
+		height = <1080>;
+		stride = <7680>;
+		format = "a8r8g8b8";
+	};
+
+	/* BD external AXI-Lite slave, not auto-generated into pl.dtsi */
+	isp_cfg@a0000000 {
+		compatible = "generic-uio";
+		reg = <0x0 0xa0000000 0x0 0x1000>;
+	};
+};
+
+&gem3 {
+	phy-handle = <&phy1>;
+	phy-mode = "rgmii-id";
+	local-mac-address = [00 0a 35 00 01 02];
+	mdio {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		phy1: phy@1 {
+			reg = <1>;
+		};
+	};
+};
+
+&i2c0 {
+	/* PS I2C unused; camera/ADV7511 are PL AXI IIC */
+};
+
+/* SD0/eMMC is off in this XSA, so the slot enumerates as mmc0. */
+&sdhci1 {
+	bus-width = <4>;
+	disable-wp;
+	no-1-8-v;
+};
+
+/* Kernel drivers must not reset running video IP */
+&mipi_csi2_rx_subsystem_0 { status = "disabled"; };
+&axi_dma_eth { status = "disabled"; };
+
+/* Xilinx DTG sets uartlite port-number=1, which creates /dev/ttyUL1. */
+&axi_uartlite_0 {
+	port-number = <0>;
+};
+
+&axi_gpio_0 {
+	compatible = "generic-uio";
+};
+&axi_vdma_hdmi {
+	compatible = "generic-uio";
+};
+&axi_vdma_osd {
+	compatible = "generic-uio";
+};
+&osd_blend_0 {
+	compatible = "generic-uio";
+};

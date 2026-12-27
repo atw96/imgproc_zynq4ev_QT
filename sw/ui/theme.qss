@@ -1,0 +1,20 @@
+* {
+  font-family: "WenQuanYi Zen Hei", "Noto Sans CJK SC", sans-serif;
+  font-size: 22px;
+  color: #F2F2F0;
+}
+QWidget#root {
+  background: transparent;
+}
+QWidget#status, QWidget#nav, QWidget#side, QWidget#hint {
+  background: rgba(28, 31, 34, 217);
+}
+QLabel#title { font-size: 28px; color: #F2F2F0; }
+QLabel#dim { color: #A8ADB3; }
+QLabel#ok { color: #3CC47C; }
+QLabel#alarm { color: #E5484D; }
+QWidget[focused="true"] {
+  border: 3px solid #FFB000;
+}
+QSlider::groove:horizontal { height: 8px; background: #3A3F44; }
+QSlider::handle:horizontal { width: 24px; background: #FFB000; margin: -8px 0; }
